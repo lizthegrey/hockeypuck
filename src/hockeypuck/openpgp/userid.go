@@ -29,6 +29,7 @@ type UserID struct {
 
 	Keywords string
 
+	Trusts     []*Trust
 	Signatures []*Signature
 }
 
@@ -46,6 +47,11 @@ func (uid *UserID) contents() []packetNode {
 // appendSignature implements signable.
 func (uid *UserID) appendSignature(sig *Signature) {
 	uid.Signatures = append(uid.Signatures, sig)
+}
+
+// appendTrust implements trustable.
+func (uid *UserID) appendTrust(trust *Trust) {
+	uid.Trusts = append(uid.Trusts, trust)
 }
 
 func (uid *UserID) removeDuplicate(parent packetNode, dup packetNode) error {

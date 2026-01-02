@@ -39,6 +39,7 @@ type Signature struct {
 	Primary           bool
 	RevocationReason  *packet.ReasonForRevocation
 	PolicyURI         string
+	Trusts            []*Trust
 }
 
 const sigTag = "{sig}"
@@ -46,6 +47,11 @@ const sigTag = "{sig}"
 // contents implements the packetNode interface for default unclassified packets.
 func (sig *Signature) contents() []packetNode {
 	return []packetNode{sig}
+}
+
+// appendTrust implements trustable.
+func (sig *Signature) appendTrust(trust *Trust) {
+	sig.Trusts = append(sig.Trusts, trust)
 }
 
 func (sig *Signature) removeDuplicate(parent packetNode, dup packetNode) error {

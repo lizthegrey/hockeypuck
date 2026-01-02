@@ -37,6 +37,11 @@ func (subkey *SubKey) contents() []packetNode {
 	return result
 }
 
+// appendTrust implements trustable.
+// Subkeys do not support Trust packets; replace the inherited impl with a no-op.
+func (subkey *SubKey) appendTrust(trust *Trust) {
+}
+
 func ParseSubKey(op *packet.OpaquePacket) (*SubKey, error) {
 	var buf bytes.Buffer
 	var err error
